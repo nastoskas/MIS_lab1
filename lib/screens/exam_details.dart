@@ -63,12 +63,15 @@ class ExamDetailScreen extends StatelessWidget {
                   ListTile(
                     leading: const Icon(Icons.calendar_today),
                     title: const Text('Датум'),
-                    subtitle: Text("${exam.dateTime.day} ${exam.dateTime.month} ${exam.dateTime.year}"),
+                    subtitle: Text("${exam.dateTime.day.toString().padLeft(2, '0')}."
+                        "${exam.dateTime.month.toString().padLeft(2, '0')}."
+                        "${exam.dateTime.year}"),
                   ),
                   ListTile(
                     leading: const Icon(Icons.access_time),
                     title: const Text('Време'),
-                    subtitle: Text("${exam.dateTime.hour}:${exam.dateTime.minute}"),
+                    subtitle: Text("${exam.dateTime.hour.toString().padLeft(2, '0')}:"
+                        "${exam.dateTime.minute.toString().padLeft(2, '0')}"),
                   ),
                   ListTile(
                     leading: const Icon(Icons.location_on),

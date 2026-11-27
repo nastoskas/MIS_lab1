@@ -12,7 +12,7 @@ class ExamCard extends StatelessWidget {
     final Color accentColor = isPast ? Colors.grey.shade600 : Colors.green.shade700;
     return GestureDetector(
         onTap: (){
-          Navigator.pushNamed(context, "/details");
+          Navigator.pushNamed(context, "/details", arguments: exam);
         },
         child: Card(
           color: cardColor,
@@ -52,11 +52,14 @@ class ExamCard extends StatelessWidget {
                   children: [
                     Icon(Icons.calendar_today, size: 18,),
                     SizedBox(width: 6,),
-                    Text("${exam.dateTime.day} ${exam.dateTime.month} ${exam.dateTime.year}"),
+                    Text("${exam.dateTime.day.toString().padLeft(2, '0')}."
+                        "${exam.dateTime.month.toString().padLeft(2, '0')}."
+                        "${exam.dateTime.year}"),
                     SizedBox(width: 16,),
                     Icon(Icons.access_time, size: 18),
                     SizedBox(width: 6,),
-                    Text("${exam.dateTime.hour}:${exam.dateTime.minute}")
+                    Text("${exam.dateTime.hour.toString().padLeft(2, '0')}:"
+                        "${exam.dateTime.minute.toString().padLeft(2, '0')}")
                   ],
                 ),
                 SizedBox(height: 6,),
