@@ -7,4 +7,5 @@ class Exam {
 
   bool get isPast => dateTime.isBefore(DateTime.now());
 
+  Duration get timeRemaining => dateTime.difference(DateTime.now());
 }
